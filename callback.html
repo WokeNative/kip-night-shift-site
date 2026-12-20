@@ -21,9 +21,19 @@
     title.textContent = "No problem";
     msg.textContent = "You did not sign in, so nothing was shared. You can apply any time.";
   } else if (ok) {
-    title.textContent = "Application received";
-    msg.textContent = "KIP will put you on the Employee Wall during the next stream.";
-    // Next step: send the code to our server, which exchanges it with TikTok. The client secret never reaches this page.
+    // Our server exchanges the one-time code with TikTok. The client secret never reaches this page.
+    const SERVER = "http://localhost:8787";
+    sessionStorage.removeItem("tt_state");
+    fetch(SERVER + "/api/tiktok/exchange", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: q.get("code") })
+    }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+      title.textContent = "Application received";
+      msg.textContent = "Welcome aboard, " + d.display_name + ". KIP will put you on the Employee Wall during the next stream.";
+    }).catch(() => {
+      title.textContent = "Applications are closed right now";
+      msg.textContent = "The night shift office is offline. Please try again during a stream.";
+    });
   } else {
     title.textContent = "Something went wrong";
     msg.textContent = "Please go back and try again.";
