@@ -29,7 +29,8 @@
       body: JSON.stringify({ code: q.get("code") })
     }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
       title.textContent = "Application received";
-      msg.textContent = "Welcome aboard, " + d.display_name + ". KIP will put you on the Employee Wall during the next stream.";
+      msg.textContent = "Welcome aboard, " + d.display_name + ". To clock in, type KIP-" + d.badge +
+        " in the LIVE chat once. After that, your gifts, likes and comments count toward your stats on the Employee Wall.";
     }).catch(() => {
       title.textContent = "Applications are closed right now";
       msg.textContent = "The night shift office is offline. Please try again during a stream.";

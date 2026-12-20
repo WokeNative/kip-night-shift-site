@@ -35,7 +35,7 @@ The full Terms are in `terms.html`; this summary does not replace them.
 The full policy is in `privacy.html`; this summary does not replace it.
 
 - **Collected through sign-in:** TikTok open ID, union ID, display name and profile photo. Nothing else from your account.
-- **Collected from the stream:** public comments, likes, follows, gifts and subscriptions, used for wall members' stats. Non-members' usernames are kept only to credit public gifts on screen.
+- **Collected from the stream:** public comments, likes, follows, gifts and subscriptions, used for the stats of wall members who typed their clock-in code (for example KIP-1234) in the LIVE chat. Non-members' usernames are kept only to credit public gifts on screen.
 - **Not collected:** passwords, email, phone, location, messages, sensitive data or face data. No advertising or analytics trackers.
 - **Used for:** the Employee Wall, moderation, security and answering requests. Never sold, never used for targeted ads, never used to train AI.
 - **Shared with:** stream audiences, service providers (including AI providers that write KIP's lines), TikTok, and authorities only when the law requires.
