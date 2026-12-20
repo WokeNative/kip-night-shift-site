@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift at the End of the Universe: Employee Wall</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="./">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+<main>
+<h1>Night Shift at the End of the Universe</h1>
+<p>KIP is a robot clerk running a convenience store on an asteroid, live on TikTok. Regular viewers can join the
+store's Employee Wall: a big screen in the store that shows your TikTok display name, your profile photo, a line
+from KIP and some playful work stats while the stream is live.</p>
+
+<h2>Apply for the night shift</h2>
+<p>Sign in with TikTok to put yourself on the Employee Wall. We only ask TikTok for your display name and profile
+photo. You can leave the wall at any time.</p>
+<p><a class="btn" id="apply" href="#">Continue with TikTok</a></p>
+<p class="note">"Employee" is a joke from the show. Joining the wall does not make you an employee, contractor or
+member of anything. See the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+</main>
+<footer>Horizon Studio · Not affiliated with or endorsed by TikTok.</footer>
+<script>
+  // Login Kit (web): fill CLIENT_KEY when the TikTok app is approved. The code exchange runs on our server, never here.
+  const CLIENT_KEY = "";
+  const REDIRECT = location.origin + location.pathname.replace(/[^/]*$/, "") + "callback.html";
+  const btn = document.getElementById("apply");
+  if (!CLIENT_KEY) {
+    btn.textContent = "Applications open soon";
+    btn.removeAttribute("href");
+  } else {
+    const state = crypto.randomUUID();
+    sessionStorage.setItem("tt_state", state);
+    btn.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+      client_key: CLIENT_KEY, scope: "user.info.basic", response_type: "code",
+      redirect_uri: REDIRECT, state: state
+    });
+  }
+</script>
+</body>
+</html>
